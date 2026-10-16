@@ -1,0 +1,7 @@
+# Keep `vercel deploy` uploads small: build output and caches are rebuilt on Vercel.
+.next
+node_modules
+*.tsbuildinfo
+design-audit.html
+Bambu-original-assets
+Bambu-source-backup

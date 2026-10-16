@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+/*
+ * Bambu Training brand tokens, lifted from the original Webflow stylesheet.
+ * --shell (#dccab7) is the signature sand accent; #bfb2a1 is the warm card tone.
+ */
+@theme inline {
+  --color-ink: #000000;
+  --color-ink-2: #111111;
+  --color-ink-3: #131313;
+  --color-charcoal: #383637;
+  --color-line: #2a2a2a;
+  --color-shell: #dccab7;
+  --color-sand: #bfb2a1;
+  --color-mist: #9b9b9b;
+  --color-paper: #fafafa;
+
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  /* Soleil comes from the brand's Adobe Fonts kit; Poppins stands in off-domain. */
+  --font-soleil: soleil, var(--font-poppins), ui-sans-serif, sans-serif;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    color-scheme: dark;
+    touch-action: manipulation;
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  body {
+    background: var(--color-ink);
+    color: #fff;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: var(--color-shell);
+    color: var(--color-ink-2);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-shell);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 768px) {
+    .container-x {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Headline treatment from the original: Poppins 500, tight tracking, title case. */
+  .headline {
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  /* One section rhythm for the whole page: 80px between bands on mobile, up to 144px on desktop.
+     Cards inside a section sit 12-16px apart, so the larger gap is what separates sections. */
+  .section {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .h2 {
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    text-wrap: balance;
+    font-size: 2.125rem;
+  }
+  @media (min-width: 640px) {
+    .h2 {
+      font-size: 2.75rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .h2 {
+      font-size: 3.5rem;
+    }
+  }
+
+  /* Small Soleil label used inside cards (never as a section heading). */
+  .label {
+    font-family: var(--font-soleil);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: var(--color-ink-3);
+  }
+  @media (min-width: 768px) {
+    .card {
+      border-radius: 1.75rem;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.375rem;
+    border-radius: 9999px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 200ms var(--ease-out-quint),
+      color 200ms var(--ease-out-quint),
+      border-color 200ms var(--ease-out-quint),
+      transform 200ms var(--ease-out-quint);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-light {
+    background: #fff;
+    color: var(--color-ink-2);
+  }
+  .btn-light:hover {
+    background: var(--color-shell);
+  }
+  .btn-ghost {
+    border: 1px solid rgb(255 255 255 / 0.28);
+    color: #fff;
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-shell);
+    color: var(--color-shell);
+  }
+}
+
+/* Scroll reveal. Content is visible by default; the class is only added by JS. */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms var(--ease-out-quint),
+    transform 700ms var(--ease-out-quint);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marquee-rev {
+  from {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee-rev {
+  animation: marquee-rev 48s linear infinite;
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+.animate-marquee:hover,
+[data-paused] .animate-marquee,
+[data-paused] .animate-marquee-rev {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-marquee,
+  .animate-marquee-rev {
+    animation: none;
+  }
+}
